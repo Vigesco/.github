@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest a new feature or an improvement to a Vigesco mod.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit this request in the repository for the relevant mod. Search existing issues first to check whether someone has already suggested it.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe what you want to do in Minecraft and what is currently missing or difficult.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_feature
+    attributes:
+      label: Proposed feature
+      description: Explain how the feature would work and how it would help. Include an example of how you would use it in the game.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe any other approaches or workarounds you have considered.
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Add screenshots, sketches, or examples that help explain the idea. Mention any Minecraft version, mod loader, or other mod that the feature depends on.

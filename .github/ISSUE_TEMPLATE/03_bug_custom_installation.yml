@@ -1,0 +1,94 @@
+name: "Bug report: custom installation"
+description: Report a problem when using your own selection of mods.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a custom installation. If you use a published modpack, choose one of the modpack bug report forms instead.
+
+        Submit this report in the repository for the affected mod. Search existing issues first to check whether someone has already reported the problem.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Explain how we can reproduce the problem. If you cannot reproduce it reliably, describe what you were doing when it happened.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: input
+    id: mod_version
+    attributes:
+      label: Mod version
+      description: Enter the exact version of the affected Vigesco mod.
+    validations:
+      required: true
+
+  - type: input
+    id: minecraft_version
+    attributes:
+      label: Minecraft version
+      description: Enter the exact Minecraft version.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mod_loader
+    attributes:
+      label: Mod loader
+      default: 0
+      options:
+        - NeoForge
+    validations:
+      required: true
+
+  - type: input
+    id: loader_version
+    attributes:
+      label: NeoForge version
+      description: Enter the exact NeoForge version number.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where does the problem occur?
+      multiple: true
+      options:
+        - Single-player
+        - Multiplayer client
+        - Dedicated server
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: other_mods
+    attributes:
+      label: Other installed mods
+      description: Attach or paste a list of other installed mods and their versions. If you have tried reproducing the problem with only this mod and its dependencies, include the result.
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and crash reports
+      description: Attach the relevant latest.log or crash report, or link to it. Remove personal information, such as access tokens, private server addresses, and personal file paths, before sharing.
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Add screenshots, videos, or other details that could help us investigate. Include your operating system and Java version if relevant.

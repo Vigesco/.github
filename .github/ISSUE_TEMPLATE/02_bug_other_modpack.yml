@@ -1,0 +1,76 @@
+name: "Bug report: other published modpack"
+description: Report a problem with a Vigesco mod in a modpack published by someone else.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form if you are playing a published modpack from another author, including a pack you have modified.
+
+        Submit this report in the repository for the affected Vigesco mod. Search existing issues first to check whether someone has already reported the problem.
+
+  - type: input
+    id: modpack_link
+    attributes:
+      label: Modpack link
+      description: Link to the pack on Modrinth, CurseForge, or its official website so we can find its contents.
+    validations:
+      required: true
+
+  - type: input
+    id: modpack_version
+    attributes:
+      label: Modpack version
+      description: Enter the exact installed pack version, rather than latest. You do not need to list the Minecraft, loader, or individual mod versions unless you changed them.
+    validations:
+      required: true
+
+  - type: textarea
+    id: modpack_changes
+    attributes:
+      label: Changes to the modpack
+      description: If you modified the pack, list any added, removed, or updated mods and any configuration changes. Include the new versions if you changed Minecraft, the loader, or a mod.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Explain how we can reproduce the problem. If you cannot reproduce it reliably, describe what you were doing when it happened.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where does the problem occur?
+      multiple: true
+      options:
+        - Single-player
+        - Multiplayer client
+        - Dedicated server
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and crash reports
+      description: Attach the relevant latest.log or crash report, or link to it. Remove personal information, such as access tokens, private server addresses, and personal file paths, before sharing.
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Add screenshots, videos, or other details that could help us investigate. Include your operating system and Java version if relevant.
