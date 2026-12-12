@@ -1,0 +1,43 @@
+# Reusable workflow: checks that a pull request title follows Conventional Commits.
+# Squash merges use the PR title as the commit title, so this keeps main's history consistent.
+#
+# Call it from a repository with:
+#
+#   jobs:
+#     pr-title:
+#       uses: Vigesco/.github/.github/workflows/pr-title.yml@main
+#
+# The resulting check is named "pr-title / Check PR title".
+name: PR title
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  check:
+    name: Check PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Match title against Conventional Commits
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(Draft: )?(feat|fix|perf|refactor|docs|test|build|ci|chore|revert)(\([A-Za-z0-9-]+\))?(!)?: .+'
+          if [[ "$TITLE" =~ $pattern ]]; then
+            echo "PR title matches: $TITLE"
+            exit 0
+          fi
+          {
+            echo "### PR title does not follow Conventional Commits"
+            echo
+            echo "Title: \`$TITLE\`"
+            echo
+            echo "Use \`type(optional-scope)!: description\`, for example \`feat: add login\` or \`fix(worldgen): stop ore duplication\`."
+            echo
+            echo "Types: feat, fix, perf, refactor, docs, test, build, ci, chore, revert."
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=Invalid PR title::'$TITLE' does not match type(scope)!: description, for example 'feat: add login'."
+          exit 1
