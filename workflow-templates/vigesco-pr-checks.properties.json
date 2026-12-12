@@ -1,0 +1,6 @@
+{
+  "name": "Vigesco PR checks",
+  "description": "Required pipeline-check job and Conventional Commits PR title check for Vigesco repositories.",
+  "iconName": "octicon check-circle",
+  "categories": ["Automation"]
+}
